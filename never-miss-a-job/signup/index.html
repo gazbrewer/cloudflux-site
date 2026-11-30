@@ -19,13 +19,6 @@ textarea:focus{outline:3px solid #bfd3ff;border-color:var(--brand)}
 .formbox{background:#fff;border:1px solid var(--line);border-radius:20px;padding:26px}
 fieldset{border:0;padding:0;margin:0;display:grid;gap:14px}legend{font-weight:800;font-size:1.05rem;margin-bottom:6px}
 .status{border-radius:12px;padding:14px 16px;font-weight:600}.status.ok{background:#ecfdf3;border:1px solid #bbf7d0}.status.bad{background:#fef2f2;border:1px solid #fecaca}
-.promo-box{margin-top:6px}
-.promo-box--bf{background:#fff7ed;border:2px solid var(--accent);border-radius:14px;padding:14px 16px}
-.promo-box label{font-weight:800}
-.promo-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:8px}
-.promo-row input{flex:1 1 180px;width:auto;min-width:0;margin-top:0}
-.promo-row .btn{padding:12px 16px}
-.promo-ok{color:#166534;font-weight:700;background:#ecfdf3;border:1px solid #bbf7d0;border-radius:10px;padding:10px 12px;margin:12px 0 0}
 </style>
 </head>
 <body>
@@ -38,7 +31,7 @@ fieldset{border:0;padding:0;margin:0;display:grid;gap:14px}legend{font-weight:80
 <section class="alt"><div class="wrap" style="max-width:760px">
   <p class="kicker">Get started</p>
   <h1 style="font-size:clamp(1.9rem,5vw,2.8rem)">Set up your AI receptionist</h1>
-  <p class="lead">Tell us about your business. Next you'll enter your card details on a secure Stripe page. Nothing is charged until your 14-day trial ends: then your chosen plan and the setup fee are charged, and the setup fee is £0 with code BLACKFRIDAY. We'll email your test link, your number and the steps to divert missed calls.</p>
+  <p class="lead">Tell us about your business. Next you'll enter your card details on a secure Stripe page. Nothing is charged until your 30-day trial ends. Then your chosen monthly plan is charged. There is no setup fee. We'll email your test link, your number and the steps to divert missed calls.</p>
   <p class="note"><strong>Just so you know:</strong> this is an AI receptionist, not a person. It tells every caller it's an AI assistant answering for your business and that the call may be recorded. It takes their details and emails them to you. It never quotes prices or gives professional advice.</p>
 
   <div id="status" role="status" aria-live="polite"></div>
@@ -66,20 +59,12 @@ fieldset{border:0;padding:0;margin:0;display:grid;gap:14px}legend{font-weight:80
 
     <fieldset style="margin-top:10px">
       <legend>Your plan</legend>
-      <label>Plan <span class="hint">Your free 14-day trial includes the same call minutes. Over the allowance it's 15p a minute, and we email you at 80%.</span>
+      <label>Plan <span class="hint">Your free 30-day trial includes the same call minutes. Over the allowance it's 15p a minute, and we email you at 80%. There is no setup fee.</span>
         <select name="plan" id="plan">
-          <option value="starter">Starter: £99/month + VAT, 300 call minutes included</option>
-          <option value="pro">Pro: £169/month + VAT, 600 call minutes included</option>
-          <option value="complete">Complete: £249/month + VAT, 1,000 call minutes included</option>
+          <option value="starter">Starter: £39/month + VAT, 100 call minutes included (about 50 calls)</option>
+          <option value="pro">Pro: £69/month + VAT, 600 call minutes included (about 300 calls)</option>
+          <option value="complete">Complete: £99/month + VAT, 1,000 call minutes included (about 500 calls)</option>
         </select></label>
-      <div id="promo-box" class="promo-box promo-box--bf">
-        <label id="promo-label" for="promo_code">Black Friday: enter BLACKFRIDAY for free setup (until 1 Dec)</label>
-        <div class="promo-row">
-          <input name="promo_code" id="promo_code" maxlength="40" autocomplete="off" placeholder="BLACKFRIDAY">
-          <button type="button" class="btn btn-primary" id="apply-bf">Apply BLACKFRIDAY</button>
-        </div>
-        <p class="small" id="setup-summary" style="margin:0"></p>
-      </div>
     </fieldset>
 
     <fieldset style="margin-top:10px">
@@ -97,7 +82,7 @@ fieldset{border:0;padding:0;margin:0;display:grid;gap:14px}legend{font-weight:80
     <label class="check"><input type="checkbox" name="authorised" required> <span>I run this business or I'm allowed to sign up on its behalf.</span></label>
     <label class="check"><input type="checkbox" name="consent" required> <span>I agree to the <a href="/terms.html" target="_blank">Terms of Service</a> and <a href="/dpa.html" target="_blank">Data Processing Agreement</a>. I've read the <a href="/privacy.html" target="_blank">privacy notice</a>. Cloudflux Limited will use these details to set up and run the service and to contact me about it.</span></label>
     <button class="btn btn-primary" type="submit" id="submit-btn">Continue to secure card details</button>
-    <p class="small" style="margin:0">You'll enter card details on Stripe's secure page next. Nothing is charged during the 14-day trial. When it ends, your chosen monthly plan and the setup fee are charged (the setup fee is £0 with code BLACKFRIDAY). We'll email a reminder 3 days before. You can cancel any time with 30 days' notice. All prices exclude VAT, which is added at 20%.</p>
+    <p class="small" style="margin:0">You'll enter card details on Stripe's secure page next. Nothing is charged during the 30-day trial. When it ends, your chosen monthly plan is charged. There is no setup fee. We'll email a reminder 3 days before. Cancel during the trial and you pay nothing. Paid plans cancel with 30 days' notice. All prices exclude VAT, which is added at 20%.</p>
   </form>
 </div></section>
 </main>
@@ -117,24 +102,6 @@ fieldset{border:0;padding:0;margin:0;display:grid;gap:14px}legend{font-weight:80
   var q=new URLSearchParams(location.search);if(q.get('error')){show('bad',q.get('error'));}
   if(q.get('cancelled')){show('bad','You left the payment page, so your trial hasn\'t started yet. Nothing has been charged. Press the button below to try again.');}
   var pl=document.getElementById('plan');if(/^(starter|pro|complete)$/.test(q.get('plan')||'')){pl.value=q.get('plan');}
-  var promo=document.getElementById('promo_code'),summary=document.getElementById('setup-summary');
-  var promoBox=document.getElementById('promo-box'),promoLabel=document.getElementById('promo-label'),applyBf=document.getElementById('apply-bf');
-  if(q.get('promo')) promo.value=q.get('promo');
-  function londonStamp(d){
-    var parts={};new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/London',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(d).forEach(function(p){if(p.type!=='literal')parts[p.type]=p.value;});
-    return parts.year+parts.month+parts.day+parts.hour+parts.minute;
-  }
-  var bfOn=londonStamp(new Date())<='202612012359';
-  if(!bfOn){promoBox.classList.remove('promo-box--bf');promoLabel.textContent='Promo code';promo.placeholder='';applyBf.hidden=true;}
-  applyBf.addEventListener('click',function(){promo.value='BLACKFRIDAY';renderSetup();});
-  var setupFees={starter:495,pro:695,complete:995};
-  function renderSetup(){
-    var fee=setupFees[pl.value]||495, on=promo.value.trim().toUpperCase()==='BLACKFRIDAY';
-    summary.textContent='';summary.classList.toggle('promo-ok',on);
-    if(on){summary.append('One-off setup: ');var s=document.createElement('s');s.textContent='£'+fee+' setup + VAT';summary.appendChild(s);summary.append(' £0 + VAT with BLACKFRIDAY. The monthly price is unchanged.');}
-    else summary.textContent='One-off setup: £'+fee+' setup + VAT.';
-  }
-  pl.addEventListener('change',renderSetup);promo.addEventListener('input',renderSetup);renderSetup();
   function show(kind,msg){st.innerHTML='';var d=document.createElement('p');d.className='status '+kind;d.textContent=msg;st.appendChild(d);st.scrollIntoView({behavior:'smooth',block:'center'});}
   function clearErrs(){f.querySelectorAll('.err').forEach(function(e){e.remove();});}
   function fieldErr(name,msg){var el=f.elements[name];if(!el)return;var s=document.createElement('span');s.className='err';s.textContent=msg;(el.closest('label')||el.parentNode).appendChild(s);}
