@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Taking you to Cloudflux</title>
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://cloudflux.uk/never-miss-a-job/">
+<link rel="icon" type="image/svg+xml" href="/assets/icon.svg">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="stylesheet" href="/styles.css">
+<noscript><meta http-equiv="refresh" content="2;url=https://cloudflux.uk/never-miss-a-job/"></noscript>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="logo" href="/"><img src="/assets/icon.svg" alt="" width="32" height="32">Cloudflux</a></div></header>
+<main>
+<section><div class="wrap" style="max-width:700px">
+  <p class="lead">Taking you to Cloudflux...</p>
+  <p><a href="https://cloudflux.uk/never-miss-a-job/">Continue to Never miss a job</a></p>
+</div></section>
+</main>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "50fffd20be6b4228ac4cbc096952e698"}'></script><!-- End Cloudflare Web Analytics -->
+<script>
+(function () {
+  var dest = "https://cloudflux.uk/never-miss-a-job/";
+  var redirected = false;
+  function go() {
+    if (redirected) return;
+    redirected = true;
+    window.location.replace(dest);
+  }
+  function afterLoad() {
+    // Cloudflare Web Analytics sends the page view on the load event.
+    // A short delay lets that request start; sendBeacon also survives navigation.
+    setTimeout(go, 500);
+  }
+  if (document.readyState === "complete") afterLoad();
+  else window.addEventListener("load", afterLoad);
+  setTimeout(go, 4000);
+})();
+</script>
+</body>
+</html>
