@@ -49,12 +49,27 @@ fieldset{border:0;padding:0;margin:0;display:grid;gap:14px}legend{font-weight:80
         </select>
       </label>
       <label id="other-wrap" hidden>What does your business do?<input name="other_type_text" maxlength="60" placeholder="e.g. Tree surgeon, Dog groomer"></label>
-      <label>Areas you cover<input name="areas" maxlength="300" required placeholder="e.g. Warrington, Lymm and Stretton"></label>
-      <label>Opening hours<input name="hours" maxlength="200" required placeholder="e.g. Mon–Fri 8am–6pm, Sat 9am–1pm"></label>
+      <label>Areas you cover<textarea name="areas" maxlength="800" required rows="3" placeholder="e.g. Warrington, Lymm and Stretton"></textarea></label>
+      <label>Opening hours<input name="hours" maxlength="300" required placeholder="e.g. Mon–Fri 8am–6pm, Sat 9am–1pm"></label>
       <label>Urgent calls <span class="hint">Optional. Anything the receptionist should treat as urgent, or how you handle out-of-hours. Safety advice (like the gas emergency line for plumbing and heating) is built in.</span>
         <textarea name="emergency_rules" maxlength="500" placeholder="e.g. Out-of-hours emergencies for existing customers only"></textarea></label>
       <label>Anything else callers often ask? <span class="hint">Optional. Services you do or don't offer, call-out notes, parking, etc. The receptionist never quotes prices, so no need to add them.</span>
         <textarea name="callout_notes" maxlength="500" placeholder="e.g. Domestic work only. We don't do commercial jobs."></textarea></label>
+      <label>How did you hear about us?
+        <select name="heard_about" id="heard_about">
+          <option value="">Choose one, optional</option>
+          <option value="Google search">Google search</option>
+          <option value="ChatGPT or another AI assistant">ChatGPT or another AI assistant</option>
+          <option value="Facebook">Facebook</option>
+          <option value="TikTok">TikTok</option>
+          <option value="Instagram">Instagram</option>
+          <option value="LinkedIn">LinkedIn</option>
+          <option value="Recommended by someone">Recommended by someone</option>
+          <option value="Leaflet or letter">Leaflet or letter</option>
+          <option value="Other" data-needs-text>Other</option>
+        </select>
+      </label>
+      <label id="heard-other-wrap" hidden>Please tell us<input name="heard_about_other" maxlength="100"></label>
     </fieldset>
 
     <fieldset style="margin-top:10px">
@@ -99,6 +114,9 @@ fieldset{border:0;padding:0;margin:0;display:grid;gap:14px}legend{font-weight:80
   var sel=document.getElementById('business_type'),ow=document.getElementById('other-wrap');
   function toggleOther(){var o=sel.options[sel.selectedIndex];var need=o&&o.hasAttribute('data-needs-text');ow.hidden=!need;ow.querySelector('input').required=!!need;}
   sel.addEventListener('change',toggleOther);toggleOther();
+  var heard=document.getElementById('heard_about'),hw=document.getElementById('heard-other-wrap');
+  function toggleHeard(){var o=heard.options[heard.selectedIndex];var need=o&&o.hasAttribute('data-needs-text');hw.hidden=!need;}
+  heard.addEventListener('change',toggleHeard);toggleHeard();
   var q=new URLSearchParams(location.search);if(q.get('error')){show('bad',q.get('error'));}
   if(q.get('cancelled')){show('bad','You left the payment page, so your trial hasn\'t started yet. Nothing has been charged. Press the button below to try again.');}
   var pl=document.getElementById('plan');if(/^(starter|pro|complete)$/.test(q.get('plan')||'')){pl.value=q.get('plan');}
