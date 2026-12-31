@@ -61,6 +61,78 @@
     return calls * 52 * (rate / 100) * value;
   }
 
+  var STARTER_MONTHLY_EX_VAT = 39;
+  var VAT_RATE = 0.2;
+
+  function starterMonthlyIncVat() {
+    return roundPence(STARTER_MONTHLY_EX_VAT * (1 + VAT_RATE));
+  }
+
+  /* Dedicated calculator at /missed-call-calculator/. Monthly = weekly × 4.33. */
+  function missedCallCostEstimate(input) {
+    input = input || {};
+    var missed = round2(readNumber(input.missedCallsPerWeek));
+    var genuine = round2(readNumber(input.genuineJobPercent, 100));
+    var elsewhere = round2(readNumber(input.ringSomeoneElsePercent, 100));
+    var value = roundPence(readNumber(input.jobValue));
+    var jobsPerWeek = round2(missed * (genuine / 100) * (elsewhere / 100));
+    var jobsPerMonth = round2(jobsPerWeek * WEEKS_PER_MONTH);
+    var lostPerMonth = roundPence(jobsPerMonth * value);
+    var lostPerYear = roundPence(lostPerMonth * 12);
+    var starterIncVat = starterMonthlyIncVat();
+    var monthsPerJob = value > 0 ? value / starterIncVat : null;
+    var jobsPerMonthToCover = value > 0 ? starterIncVat / value : null;
+    return {
+      missedCallsPerWeek: missed,
+      genuineJobPercent: genuine,
+      ringSomeoneElsePercent: elsewhere,
+      jobValue: value,
+      jobsPerWeek: jobsPerWeek,
+      jobsPerMonth: jobsPerMonth,
+      lostPerMonth: lostPerMonth,
+      lostPerYear: lostPerYear,
+      starterMonthlyExVat: STARTER_MONTHLY_EX_VAT,
+      starterMonthlyIncVat: starterIncVat,
+      monthsPerJob: monthsPerJob,
+      jobsPerMonthToCover: jobsPerMonthToCover
+    };
+  }
+
+  function formatMonths(n) {
+    if (n == null || !isFinite(n)) return '';
+    var shown = n >= 10 ? Math.round(n) : Math.round(n * 10) / 10;
+    return shown.toLocaleString('en-GB', {minimumFractionDigits: 0, maximumFractionDigits: 1});
+  }
+
+  function starterPaybackText(est) {
+    if (!est || !(est.jobValue > 0)) {
+      return 'Enter an average job value to see how Starter compares.';
+    }
+    if (est.monthsPerJob >= 1) {
+      var months = formatMonths(est.monthsPerJob);
+      var unit = months === '1' ? 'month' : 'months';
+      return 'Starter pays for itself if it saves 1 job every ' + months + ' ' + unit + '.';
+    }
+    var jobs = formatMonths(est.jobsPerMonthToCover);
+    var jobWord = jobs === '1' ? 'job' : 'jobs';
+    return 'Starter pays for itself if it saves about ' + jobs + ' ' + jobWord + ' a month.';
+  }
+
+  function missedCallAssumptionLines(est) {
+    var lines = [];
+    lines.push('Jobs lost per week = missed calls × the share you set as genuine new jobs × the share you set who ring someone else = ' + formatCount(est.missedCallsPerWeek) + ' × ' + formatCount(est.genuineJobPercent) + '% × ' + formatCount(est.ringSomeoneElsePercent) + '% = ' + formatCount(est.jobsPerWeek) + '.');
+    lines.push('Jobs lost per month = jobs lost per week × 4.33 = ' + formatCount(est.jobsPerWeek) + ' × 4.33 = ' + formatCount(est.jobsPerMonth) + '. Monthly = weekly × 4.33.');
+    lines.push('Revenue lost per month = jobs lost per month × average job value = ' + formatCount(est.jobsPerMonth) + ' × ' + formatGbp(est.jobValue) + ' = ' + formatGbp(est.lostPerMonth) + '.');
+    lines.push('Revenue lost per year = revenue lost per month × 12 = ' + formatGbp(est.lostPerMonth) + ' × 12 = ' + formatGbp(est.lostPerYear) + '.');
+    lines.push('Starter is £' + est.starterMonthlyExVat + ' a month + VAT, which is ' + formatGbp(est.starterMonthlyIncVat) + ' including VAT at 20%. There is no setup fee.');
+    lines.push(starterPaybackText(est) + ' That comparison uses the VAT-inclusive monthly cost.');
+    lines.push('Every starting figure on this page is an assumption you can change. None of them is a statistic.');
+    lines.push('The 60% starting figure for missed callers who ring someone else is an assumption, not a statistic.');
+    lines.push('Job counts are rounded to two decimal places. Pounds are rounded to the nearest penny.');
+    lines.push('These figures are estimates, not a guarantee.');
+    return lines;
+  }
+
   /* Self-check. Every input is the visitor's own figure. Monthly = weekly × 4.33. */
   function missedJobsEstimate(input) {
     input = input || {};
@@ -270,6 +342,10 @@
     formatGbp: formatGbp,
     formatCount: formatCount,
     yearlyMissedRevenue: yearlyMissedRevenue,
+    missedCallCostEstimate: missedCallCostEstimate,
+    missedCallAssumptionLines: missedCallAssumptionLines,
+    starterPaybackText: starterPaybackText,
+    starterMonthlyIncVat: starterMonthlyIncVat,
     missedJobsEstimate: missedJobsEstimate,
     assumptionLines: assumptionLines,
     isUkPhone: isUkPhone,

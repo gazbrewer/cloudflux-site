@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How much are missed calls costing you? | Free calculator for UK trades</title>
+<meta name="description" content="Free calculator for UK plumbers, electricians, locksmiths, window and door repairers, roofers and builders. Put in your missed calls and job value, change every assumption, and see a rough monthly and yearly figure.">
+<link rel="canonical" href="https://cloudflux.uk/missed-call-calculator/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_GB">
+<meta property="og:site_name" content="Never miss a job">
+<meta property="og:title" content="How much are missed calls costing you?">
+<meta property="og:description" content="A free calculator for UK trades. Start with a few assumptions, change every figure, and see a rough cost of missed calls. Estimates only, not a guarantee.">
+<meta property="og:url" content="https://cloudflux.uk/missed-call-calculator/">
+<meta property="og:image" content="https://cloudflux.uk/assets/og-missed-call-calculator.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="How much are missed calls costing you? Free calculator for UK trades">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="How much are missed calls costing you?">
+<meta name="twitter:description" content="A free calculator for UK trades. Start with a few assumptions, change every figure, and see a rough cost of missed calls. Estimates only, not a guarantee.">
+<meta name="twitter:image" content="https://cloudflux.uk/assets/og-missed-call-calculator.png">
+<link rel="icon" type="image/svg+xml" href="/assets/icon.svg">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body class="calc-page">
+<a class="skip" href="#calculator">Skip to the calculator</a>
+<a class="founder-banner" href="/never-miss-a-job/founders/">Burton-on-Trent founder offer: first 3 local firms only. Free first month, no card, then 50% off for life. See the places.</a>
+<header class="top"><div class="wrap">
+  <a class="logo" href="/never-miss-a-job/"><img src="/assets/icon.svg" alt="" width="32" height="32">Never miss a <span>job</span></a>
+  <nav><a class="hide-sm" href="/never-miss-a-job/">Never miss a job</a><a class="hide-sm" href="/missed-jobs-check/">Missed-jobs check</a><a class="nav-cta" href="/never-miss-a-job/">Free trial</a></nav>
+</div></header>
+
+<main>
+<section class="hero hero-tight"><div class="wrap" style="max-width:820px">
+  <p class="kicker" style="color:#dbe6ff">Free calculator for UK trades</p>
+  <h1>How much are missed calls costing you?</h1>
+  <p class="lead">For plumbers, electricians, locksmiths, window and door repairers, roofers and builders. Put in a few figures. The result updates as you go. Every starting number is an assumption you can change.</p>
+</div></section>
+
+<section class="section-tight" id="calculator"><div class="wrap">
+  <div class="check-layout">
+    <form id="missed-call-calc" autocomplete="off" aria-label="Your missed-call figures">
+      <h2>Your figures</h2>
+      <p class="note">These starting figures are assumptions, not statistics. Change any of them to match your firm. Nothing you type is sent anywhere.</p>
+
+      <div class="calc-field">
+        <label for="trade">Your trade <span class="hint">Optional. Fills in a rough example job value you can change.</span>
+          <select id="trade">
+            <option value="">Choose a trade, or leave the £250 example</option>
+            <option value="plumber">Plumber or heating engineer — £250 example</option>
+            <option value="electrician">Electrician — £200 example</option>
+            <option value="locksmith">Locksmith — £150 example</option>
+            <option value="windows">Window and door repairs — £180 example</option>
+            <option value="roofer">Roofer — £400 example</option>
+            <option value="builder">Builder — £500 example</option>
+          </select>
+        </label>
+        <p class="small">Those job values are rough examples you can change. They are not typical prices or statistics.</p>
+      </div>
+
+      <div class="calc-field">
+        <p class="field-title" id="missed-calls-label"><span class="q-line"><span>Missed calls per week</span> <span class="pct-out" id="missed-calls-out">5</span></span></p>
+        <p class="hint" id="missed-calls-hint">Starting assumption: 5. Change it to your own rough figure.</p>
+        <input id="missed-calls-range" type="range" min="0" max="40" step="1" value="5" aria-labelledby="missed-calls-label" aria-describedby="missed-calls-hint" aria-valuetext="5">
+        <label for="missed-calls">Missed calls per week, as a number
+          <input id="missed-calls" type="number" inputmode="decimal" min="0" step="1" value="5">
+        </label>
+      </div>
+
+      <div class="calc-field">
+        <p class="field-title" id="genuine-label"><span class="q-line"><span>Share of those calls that are genuine new jobs</span> <span class="pct-out" id="genuine-out">50%</span></span></p>
+        <p class="hint" id="genuine-hint">Starting assumption: 50%. Change it to whatever you think is true for you.</p>
+        <input id="genuine-range" type="range" min="0" max="100" step="1" value="50" aria-labelledby="genuine-label" aria-describedby="genuine-hint" aria-valuetext="50%">
+        <label for="genuine-jobs">Share of genuine new jobs, as a percentage
+          <input id="genuine-jobs" type="number" inputmode="decimal" min="0" max="100" step="1" value="50">
+        </label>
+      </div>
+
+      <div class="calc-field">
+        <p class="field-title" id="elsewhere-label"><span class="q-line"><span>Share of missed callers who ring someone else instead</span> <span class="pct-out" id="elsewhere-out">60%</span></span></p>
+        <p class="hint" id="elsewhere-hint">Starting assumption: 60%. This is an assumption, not a statistic. Change it.</p>
+        <input id="elsewhere-range" type="range" min="0" max="100" step="1" value="60" aria-labelledby="elsewhere-label" aria-describedby="elsewhere-hint" aria-valuetext="60%">
+        <label for="ring-elsewhere">Share who ring someone else, as a percentage
+          <input id="ring-elsewhere" type="number" inputmode="decimal" min="0" max="100" step="1" value="60">
+        </label>
+      </div>
+
+      <div class="calc-field">
+        <p class="field-title" id="job-value-label"><span class="q-line"><span>Average job value (£)</span> <span class="pct-out" id="job-value-out">£250</span></span></p>
+        <p class="hint" id="job-value-hint">Starting assumption: £250. Change it to your own average.</p>
+        <input id="job-value-range" type="range" min="0" max="2000" step="10" value="250" aria-labelledby="job-value-label" aria-describedby="job-value-hint" aria-valuetext="£250">
+        <label for="job-value">Average job value in pounds
+          <input id="job-value" type="number" inputmode="decimal" min="0" step="1" value="250">
+        </label>
+      </div>
+    </form>
+
+    <div class="check-result">
+      <h2>Your result</h2>
+      <div class="calc-out" id="result">
+        <div class="stat-row" aria-live="polite">
+          <p class="stat"><span class="lbl">Jobs lost per month</span><span class="num" id="jobs-month">0</span></p>
+          <p class="stat"><span class="lbl">Revenue lost per month</span><span class="num" id="lost-month">£0</span></p>
+          <p class="stat"><span class="lbl">Revenue lost per year</span><span class="num" id="lost-year">£0</span></p>
+        </div>
+        <p id="starter-compare">Starter is £39 a month + VAT. There is no setup fee.</p>
+        <p id="payback" class="guarantee">Starter pays for itself if it saves 1 job every few months.</p>
+        <p class="muted guarantee">These figures are estimates, not a guarantee.</p>
+      </div>
+      <div class="card formula-card">
+        <h3>How this is worked out</h3>
+        <ul class="assumptions" id="assumptions"></ul>
+      </div>
+    </div>
+  </div>
+  <noscript><p class="note">Turn on JavaScript to see the figures update as you change them. Or email <a href="mailto:hello@cloudflux.uk">hello@cloudflux.uk</a>.</p></noscript>
+</div></section>
+
+<section class="alt" id="next"><div class="wrap" style="max-width:760px">
+  <p class="kicker">Next step</p>
+  <h2>Hear it answer a call, or start the free trial.</h2>
+  <p class="lead">Never miss a job answers missed calls, takes the details and sends you a summary. Starter is £39 a month + VAT with 100 minutes. Pro is £69 with 600 minutes. Complete is £99 with 1,000 minutes. All prices exclude VAT. There is no setup fee.</p>
+  <div class="cta-row">
+    <a class="btn btn-primary" href="/never-miss-a-job/">Start the 30-day free trial</a>
+    <a class="btn btn-ghost" href="tel:+441615700584">Ring the demo: 0161 570 0584</a>
+  </div>
+  <p>The demo line is 0161 570 0584. Office: <a href="tel:+441615245689">0161 524 5689</a>. Email <a href="mailto:hello@cloudflux.uk">hello@cloudflux.uk</a>.</p>
+  <p>Prefer a longer check using only figures you type? <a href="/missed-jobs-check/">Take the 60-second missed-jobs check</a>.</p>
+  <p class="small">After the 30-day free trial, your chosen monthly plan starts automatically unless you cancel before the trial ends. Cancel during the trial and you pay nothing. Paid plans cancel with 30 days' notice. All prices exclude VAT, which is added at 20%.</p>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <p><strong style="color:#fff">Never miss a job</strong> is a service of Cloudflux Limited, a private limited company registered in England and Wales. Company number 16552311. Registered office: Mansion House, Manchester Road, Altrincham, Cheshire, WA14 4RW.</p>
+  <p><a href="tel:+441615245689">0161 524 5689</a> · <a href="mailto:hello@cloudflux.uk">hello@cloudflux.uk</a> · <a href="/privacy.html">Privacy notice</a> · <a href="/terms.html">Terms of Service</a> · <a href="/dpa.html">Data processing terms</a> · <a href="https://cloudflux-onboarding.cloudflux-uk.workers.dev/cancel">Cancel your plan</a></p>
+  <p>All prices exclude VAT, which is added at 20%.</p>
+  <p><a href="/missed-call-calculator/">Missed-call calculator</a> · <a href="/missed-jobs-check/">How many jobs are you missing?</a> · <a href="/never-miss-a-job/">Never miss a job</a> · <a href="/ai-receptionist/">AI receptionist by trade</a></p>
+  <p>© 2026 Cloudflux Limited.</p>
+</div></footer>
+<div class="result-dock" aria-hidden="true">
+  <div><span id="dock-jobs">0</span><small>jobs / month</small></div>
+  <div><span id="dock-month">£0</span><small>lost / month</small></div>
+  <div><span id="dock-year">£0</span><small>lost / year</small></div>
+</div>
+<script src="/assets/site.js"></script>
+<script src="/assets/missed-call-calculator.js"></script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "50fffd20be6b4228ac4cbc096952e698"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
