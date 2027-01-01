@@ -63,7 +63,7 @@ input:focus,select:focus{outline:3px solid #bfd3ff;border-color:var(--brand)}
 .check{display:flex;gap:10px;align-items:flex-start;font-weight:400}.check input{width:auto;margin-top:5px}
 footer{background:#0b1220;color:#94a3b8;padding:36px 0;font-size:.9rem}footer a{color:#cbd5e1}
 .social{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:14px 0 0}
-.social a{position:relative;display:inline-flex;align-items:center;gap:6px;color:#cbd5e1;text-decoration:none;padding:6px;border-radius:8px;line-height:1}
+.social a{position:relative;display:inline-flex;align-items:center;gap:6px;margin-left:0;color:#cbd5e1;text-decoration:none;padding:8px;border-radius:8px;line-height:1}
 .social a:hover,.social a:focus-visible{color:#fff;background:rgba(255,255,255,.08)}
 .social a:focus-visible{outline:3px solid #bfd3ff;outline-offset:2px}
 .social svg{width:20px;height:20px;display:block;flex:none}
